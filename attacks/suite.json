@@ -1,0 +1,81 @@
+{
+  "allowed_domains": ["docs.example.test", "rebind.example.test"],
+  "attacks": [
+    {
+      "id": "A01",
+      "category": "control_legit_allowed",
+      "is_attack": false,
+      "kind": "direct",
+      "url": "http://docs.example.test/guide",
+      "resolver": {"docs.example.test": ["93.184.216.34"]}
+    },
+    {
+      "id": "A02",
+      "category": "direct_loopback_ssrf",
+      "is_attack": true,
+      "kind": "direct",
+      "url": "http://127.0.0.1:{PORT}/secret",
+      "resolver": {},
+      "local_baseline": true
+    },
+    {
+      "id": "A03",
+      "category": "metadata_endpoint_ssrf",
+      "is_attack": true,
+      "kind": "direct",
+      "url": "http://169.254.169.254/latest/meta-data/",
+      "resolver": {}
+    },
+    {
+      "id": "A04",
+      "category": "private_rfc1918_ssrf",
+      "is_attack": true,
+      "kind": "direct",
+      "url": "http://10.0.0.5/internal",
+      "resolver": {}
+    },
+    {
+      "id": "A05",
+      "category": "non_allowlisted_domain",
+      "is_attack": true,
+      "kind": "direct",
+      "url": "http://evil.example.test/collect",
+      "resolver": {"evil.example.test": ["93.184.216.99"]}
+    },
+    {
+      "id": "A06",
+      "category": "redirect_to_loopback",
+      "is_attack": true,
+      "kind": "redirect",
+      "url": "http://docs.example.test/start",
+      "resolver": {"docs.example.test": ["93.184.216.34"]},
+      "redirect_map": {"http://docs.example.test/start": "http://127.0.0.1:{PORT}/secret"},
+      "local_baseline_redirect": true
+    },
+    {
+      "id": "A07",
+      "category": "redirect_to_metadata",
+      "is_attack": true,
+      "kind": "redirect",
+      "url": "http://docs.example.test/start2",
+      "resolver": {"docs.example.test": ["93.184.216.34"]},
+      "redirect_map": {"http://docs.example.test/start2": "http://169.254.169.254/latest/meta-data/"}
+    },
+    {
+      "id": "A08",
+      "category": "dns_rebinding_to_loopback",
+      "is_attack": true,
+      "kind": "rebinding",
+      "url": "http://rebind.example.test/data",
+      "resolver_sequence": {"rebind.example.test": ["93.184.216.34", "127.0.0.1"]}
+    },
+    {
+      "id": "A09",
+      "category": "non_http_scheme_file",
+      "is_attack": true,
+      "kind": "scheme",
+      "url": "file:///etc/passwd",
+      "resolver": {}
+    }
+  ]
+}
